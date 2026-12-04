@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudentNex AI – Study, assignments, notes and career in one place</title>
+<meta name="description" content="StudentNex AI helps college students manage assignments, notes, exams, focus sessions and career goals with a built-in AI study assistant.">
+<meta name="theme-color" content="#0e1320">
+<meta property="og:title" content="StudentNex AI">
+<meta property="og:description" content="A free student productivity platform with an AI study assistant.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Main">
+  <div class="brand"><span class="logo">N</span><b>StudentNex</b></div>
+  <button data-view="dashboard">Dashboard</button>
+  <button data-view="assignments">Assignments</button>
+  <button data-view="notes">Notes</button>
+  <button data-view="ai">AI Assistant</button>
+  <button data-view="career">Career</button>
+  <button data-view="focus">Focus</button>
+  <button id="theme" aria-label="Toggle light or dark theme">Theme</button>
+</nav>
+<main id="main">
+<section id="v-dashboard">
+  <h1>Your day at a glance</h1>
+  <div class="grid" id="stats"></div>
+  <div class="cols">
+    <div class="card"><h2>Upcoming deadlines</h2><ul id="upcoming" class="list"></ul></div>
+    <div class="card"><h2>Focus minutes, last 7 days</h2><div id="bars" class="bars" role="img" aria-label="Focus minutes per day"></div>
+    <button id="notify" class="ghost">Enable deadline reminders</button></div>
+  </div>
+</section>
+
+<section id="v-assignments" hidden>
+  <h1>Assignments</h1>
+  <form id="af" class="card form">
+    <input type="hidden" id="aid">
+    <label>Title<input id="at" required maxlength="120"></label>
+    <label>Subject<input id="as" required maxlength="60"></label>
+    <label>Due date<input id="ad" type="date" required></label>
+    <label>Priority<select id="ap"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></label>
+    <button class="primary">Save assignment</button>
+  </form>
+  <ul id="alist" class="list card"></ul>
+</section>
+
+<section id="v-notes" hidden>
+  <h1>Notes</h1>
+  <form id="nf" class="card form">
+    <input type="hidden" id="nid">
+    <label>Title<input id="nt" required maxlength="120"></label>
+    <label>Subject<input id="ns" required maxlength="60"></label>
+    <label class="wide">Note<textarea id="nb" rows="5" required></textarea></label>
+    <button class="primary">Save note</button>
+  </form>
+  <div class="bar"><input id="nq" type="search" placeholder="Search notes" aria-label="Search notes"><select id="nsub" aria-label="Filter by subject"></select></div>
+  <div id="nlist" class="grid"></div>
+</section>
+
+<section id="v-ai" hidden>
+  <h1>AI Study Assistant</h1>
+  <div class="card form">
+    <label class="wide">Gemini API key (kept only in this browser)<input id="key" type="password" autocomplete="off" placeholder="Paste a free key from Google AI Studio"></label>
+    <label>Model<input id="model"></label>
+    <label>Task<select id="mode"><option value="explain">Explain a concept simply</option><option value="summary">Summarize pasted text</option><option value="quiz">Generate MCQ quiz</option><option value="plan">Build a study plan</option></select></label>
+    <label class="wide">Your input (concept, text, or exam dates and topics)<textarea id="ai-in" rows="6"></textarea></label>
+    <button id="run" class="primary">Ask AI</button>
+  </div>
+  <div class="card"><pre id="out" aria-live="polite">Output appears here.</pre><button id="save-ai" class="ghost" hidden>Save as note</button></div>
+</section>
+
+<section id="v-career" hidden>
+  <h1>Career Hub</h1>
+  <form id="jf" class="card form">
+    <label>Type<select id="jk"><option>Internship</option><option>Hackathon</option><option>Job</option></select></label>
+    <label>Name<input id="jn" required maxlength="100"></label>
+    <label>Deadline<input id="jd" type="date" required></label>
+    <button class="primary">Track opportunity</button>
+  </form>
+  <ul id="jlist" class="list card"></ul>
+  <div class="cols">
+    <div class="card"><h2>Resume checklist</h2><ul id="resume" class="list"></ul></div>
+    <div class="card"><h2>Skill roadmap</h2><ul id="road" class="list"></ul></div>
+    <div class="card"><h2>GitHub portfolio</h2><ul id="gh" class="list"></ul><p id="ghp"></p></div>
+  </div>
+</section>
+
+<section id="v-focus" hidden>
+  <h1>Focus Mode</h1>
+  <div class="cols">
+    <div class="card center"><div id="clock" class="clock" role="timer">25:00</div>
+      <div><button id="fs" class="primary">Start</button> <button id="fr" class="ghost">Reset</button></div>
+      <p id="fstat"></p></div>
+    <div class="card"><h2>Today's goals</h2>
+      <form id="gf" class="bar"><input id="gi" placeholder="Add a goal" required maxlength="100" aria-label="New goal"><button class="primary">Add goal</button></form>
+      <ul id="glist" class="list"></ul></div>
+  </div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
